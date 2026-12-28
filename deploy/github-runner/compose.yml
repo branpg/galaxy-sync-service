@@ -1,5 +1,6 @@
 # Runner self-hosted de GitHub Actions para branpg/galaxy-sync-service.
-# Uso: cp .env.example .env && chmod 600 .env && docker compose up -d
+# Uso: copiar compose.yml y .env.example a /opt/github-runner-galaxy-sync y allí:
+#   cp .env.example .env && chmod 600 .env && docker compose up -d
 #
 # Este runner ejecuta tests de Go en Linux. La compilación de Windows
 # se mantiene en GitHub Actions (necesita Windows para Fyne/CGO).
@@ -16,7 +17,6 @@ services:
       LABELS: homelab
       ACCESS_TOKEN: ${ACCESS_TOKEN}
       RUNNER_WORKDIR: /tmp/runner/work
-      DISABLE_AUTO_UPDATE: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     logging:
